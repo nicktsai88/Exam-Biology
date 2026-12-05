@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>生物學習儀表板｜三刷進度與複習</title>
+<title>生物闖關儀表板｜三刷進度與複習</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{--ink:#49362f;--red:#ad3947;--cream:#fffaf4;--line:#eadbd0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(#eadfd5 1px,transparent 1px) 0 0/22px 22px,var(--cream);color:var(--ink);font-family:'Noto Sans TC',sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d98672;outline-offset:2px}.wrap{max-width:1180px;margin:auto;padding:30px 20px 90px}header{text-align:center;padding:40px 14px 28px}header h1{font-size:clamp(2rem,6vw,3.5rem);letter-spacing:.06em;margin:8px 0;color:#79313f}header p{color:#776760;margin:8px 0 20px}.pill{display:inline-block;border-radius:30px;background:white;border:1px solid var(--line);padding:8px 18px;font-weight:700}.toolbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}.btn{border:0;border-radius:12px;background:var(--red);color:white;padding:10px 17px;font-weight:700}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#fff;color:var(--red);border:1px solid #d7afb5}.btn.ghost{background:transparent;color:#725d56;padding:7px 10px}.search{padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:white;width:min(350px,100%)}.notice{font-size:.9rem;color:#826e66;text-align:center;margin:12px 0 34px}.group{margin:0 0 42px}.group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:18px}.group-head h2{font-size:1.45rem;margin:0}.group-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.count{font-size:.85rem;color:#806b63}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-top:5px solid #c46769;border-radius:15px;padding:18px;box-shadow:0 5px 15px #65402a12;min-height:145px;display:flex;flex-direction:column;gap:8px}.card.done{border-color:#66a780;border-top-color:#4b9a6a;background:#f5fff8}.card-title{font-size:1.18rem;font-weight:900;overflow-wrap:anywhere}.card a{color:#8e3047;font-weight:700;text-decoration:none;overflow-wrap:anywhere}.card a:hover{text-decoration:underline}.card-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-top:auto}.empty{border:2px dashed #dfcec0;border-radius:14px;padding:22px;color:#85736b;background:#fff9}.muted{color:#86766f;font-size:.88rem}.modal-back{position:fixed;inset:0;background:#201b1b9c;display:grid;place-items:center;padding:20px;z-index:10}.modal{background:white;border-radius:18px;padding:25px;width:min(460px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 18px}.field{display:block;font-weight:700;margin:13px 0}.field input{display:block;width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #cabdb6}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}footer{text-align:center;color:#8b7a72;font-size:.85rem}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#49362f;color:#fff;padding:10px 18px;border-radius:10px;z-index:20}#toast[hidden],.modal-back[hidden]{display:none}@media(max-width:600px){.wrap{padding:12px 15px 60px}header{padding-top:26px}.group-head{align-items:flex-start}.group-actions{width:100%}.grid{grid-template-columns:1fr}}
@@ -26,9 +26,9 @@
 .card.review-flag .unit-head{flex-wrap:wrap}
 .card.review-flag .card-title span::after,.matrix .review-flag small::after{content:"重點複習";display:inline-block;font-size:.73rem;font-weight:800;border-radius:4px;color:#a31020;background:#fff066;padding:1px 5px;margin-inline-start:5px}
 .matrix .review-flag{padding-inline:8px}
-</style>
+.quest-grid,.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:10px}.quest-card,.map-node,.quest-active,.quest-result{border-radius:12px;padding:13px;background:#eff7f0;border:1px solid #bccfc1}.quest-card:nth-child(2){background:#fff5df;border-color:#e3c586}.quest-card h4{font-size:1.2rem;margin:4px 0}.quest-card strong,.quest-card small,.quest-result,.panel details small{display:block}.quest-card button,.quest-active>*{margin:3px}.quest-active,.quest-result{margin-bottom:10px}.map-grid{padding:12px 0}.map-node{background:white}.map-review{outline:3px solid #ffea00;outline-offset:-3px}.map-review>a,.map-review>span{color:#ad1324;font-weight:900}.lights{display:flex;gap:5px;margin-top:8px}.lights span{border-radius:5px;background:#ececea;padding:3px 7px;font-size:.8rem}.lights .lit{background:#d5efdc;color:#215636;font-weight:800}.panel details{padding:7px 0}.quest-active{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.quest-card .filter:first-of-type{background:#28583f;color:white}</style>
 </head>
-<body><main class="wrap"><header><a class="back-home" href="https://nicktsai88.github.io/List/">↩ 返回快樂學習百寶箱</a><div class="pill">📚 國中會考・生物科</div><h1>生物科解析目錄</h1><p>依題庫開啟解析，記錄每次練習的進度與分數</p><div class="pill">☁️ 刷題進度與成績</div><div class="pill" id="stats"></div><div class="toolbar"><button type="button" class="btn" id="addGroup">＋ 新增主要分類</button><input class="search" id="search" type="search" placeholder="🔎 搜尋分類或解析項目" aria-label="搜尋分類或解析項目"></div><div class="notice" id="syncStatus">☁️ 正在連線雲端；連線完成後可跨裝置同步。</div><div class="toolbar"><button type="button" class="btn secondary" id="export">⬇ 匯出備份</button><button type="button" class="btn secondary" id="import">⬆ 匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></header><section class="dashboard" aria-labelledby="dashTitle"><h2 id="dashTitle">生物學習儀表板</h2><div id="visual"></div><details><summary>三人累計紀錄（全部題庫）</summary><div id="summary"></div></details></section><div id="groups"></div><footer>✍️ 可新增分類與解析連結，也可標記完成進度</footer></main><div class="modal-back" id="modal" hidden><form class="modal" id="form"><h2 id="modalTitle"></h2><label class="field">名稱 <input id="name" maxlength="100" required placeholder="例如：第 1 回解析"></label><label class="field" id="urlField">解析網址或檔名（可稍後填寫）<input id="url" maxlength="2048" placeholder="例如：geography-01.html 或 https://..."></label><div class="modal-actions"><button class="btn secondary" type="button" id="cancel">取消</button><button class="btn" type="submit">儲存</button></div></form></div><div class="modal-back" id="coverModal" hidden><form class="modal" id="coverForm" aria-labelledby="coverTitle"><h2 id="coverTitle">書本封面</h2><label class="field">選擇封面圖片<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="cover-hint">支援 JPG、PNG、WebP，每張最多 5 MB。選好圖片後，按「上傳並儲存」同步到雲端。</p><img id="coverPreview" class="cover-preview" alt="封面預覽" hidden><progress id="coverProgress" class="cover-progress" max="100" value="0" hidden></progress><p id="coverStatus" class="cover-hint" role="status" aria-live="polite"></p><div class="modal-actions"><button type="button" class="btn secondary" id="coverCancel">取消</button><button type="submit" class="btn" id="coverSave" disabled>上傳並儲存</button></div></form></div><div id="toast" role="status" hidden></div>
+<body><main class="wrap"><header><a class="back-home" href="https://nicktsai88.github.io/List/">↩ 返回快樂學習百寶箱</a><div class="pill">📚 國中會考・生物科</div><h1>生物科解析目錄</h1><p>依題庫開啟解析，記錄每次練習的進度與分數</p><div class="pill">☁️ 刷題進度與成績</div><div class="pill" id="stats"></div><div class="toolbar"><button type="button" class="btn" id="addGroup">＋ 新增主要分類</button><input class="search" id="search" type="search" placeholder="🔎 搜尋分類或解析項目" aria-label="搜尋分類或解析項目"></div><div class="notice" id="syncStatus">☁️ 正在連線雲端；連線完成後可跨裝置同步。</div><div class="toolbar"><button type="button" class="btn secondary" id="export">⬇ 匯出備份</button><button type="button" class="btn secondary" id="import">⬆ 匯入備份</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></header><section class="dashboard" aria-labelledby="dashTitle"><h2 id="dashTitle">生物闖關儀表板</h2><div id="visual"></div><details><summary>三人累計紀錄（全部題庫）</summary><div id="summary"></div></details></section><div id="groups"></div><footer>✍️ 可新增分類與解析連結，也可標記完成進度</footer></main><div class="modal-back" id="modal" hidden><form class="modal" id="form"><h2 id="modalTitle"></h2><label class="field">名稱 <input id="name" maxlength="100" required placeholder="例如：第 1 回解析"></label><label class="field" id="urlField">解析網址或檔名（可稍後填寫）<input id="url" maxlength="2048" placeholder="例如：geography-01.html 或 https://..."></label><div class="modal-actions"><button class="btn secondary" type="button" id="cancel">取消</button><button class="btn" type="submit">儲存</button></div></form></div><div class="modal-back" id="coverModal" hidden><form class="modal" id="coverForm" aria-labelledby="coverTitle"><h2 id="coverTitle">書本封面</h2><label class="field">選擇封面圖片<input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="cover-hint">支援 JPG、PNG、WebP，每張最多 5 MB。選好圖片後，按「上傳並儲存」同步到雲端。</p><img id="coverPreview" class="cover-preview" alt="封面預覽" hidden><progress id="coverProgress" class="cover-progress" max="100" value="0" hidden></progress><p id="coverStatus" class="cover-hint" role="status" aria-live="polite"></p><div class="modal-actions"><button type="button" class="btn secondary" id="coverCancel">取消</button><button type="submit" class="btn" id="coverSave" disabled>上傳並儲存</button></div></form></div><div id="toast" role="status" hidden></div>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js';
 import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
@@ -106,6 +106,113 @@ function gotoEntry(row,round){
  const target=card.querySelectorAll('.practice select')[index];target.focus({preventScroll:true});card.scrollIntoView({block:'center'});
 }
 function panel(title){const p=el('section',undefined,'panel');p.append(el('h3',title));return p}
+
+const questState=new Map(), rotation=new Map();
+function today(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ return ['year','month','day'].map(key=>parts.find(p=>p.type===key).value).join('-');
+}
+function missionKey(person){return 'bio-quest-v1-'+today()+'-'+person}
+function activeMission(person){
+ const key=missionKey(person);
+ if(!questState.has(key)){try{questState.set(key,JSON.parse(localStorage.getItem(key)))}catch{questState.set(key,null)}}
+ return questState.get(key);
+}
+function startMission(row,round){
+ const key=missionKey(view.person),mission={gid:row.g.id,iid:row.item.id,round};
+ questState.set(key,mission);try{localStorage.setItem(key,JSON.stringify(mission))}catch{}
+ drawSummary();
+ const url=safeUrl(row.item.url);
+ if(url)window.open(new URL(url,lessonBase).href,'_blank','noopener,noreferrer');
+ else gotoEntry(row,round);
+}
+function nextGoal(score){return grades[Math.max(0,grades.indexOf(score)-1)]}
+function outcome(item,person,round){
+ const entry=record(item,person,round),prior=Array.from({length:round},(_,i)=>record(item,person,i)).filter(e=>e.done&&grades.includes(e.score)).at(-1);
+ const current=entry.score,previous=prior?.score;
+ if(!grades.includes(current))return '第 '+(round+1)+' 刷完成，這一格已點亮！';
+ const gain=grades.indexOf(previous)-grades.indexOf(current);
+ if(previous&&gain>0)return '突破成功！'+previous+' → '+current+'，進步 '+gain+' 級';
+ return '第 '+(round+1)+' 刷完成 · '+current+(current==='A++'?'，已達最高級距！':'｜下次挑戰 '+nextGoal(current));
+}
+function missions(rows,priority){
+ const p=panel('今日任務'), day=today(), person=view.person, active=activeMission(person);
+ const all=groups.flatMap(g=>g.items.map(item=>({g,item})));
+ const selected=all.find(r=>r.g.id===active?.gid&&r.item.id===active.iid);
+ const complete=all.flatMap(r=>[0,1,2].filter(i=>{const e=record(r.item,person,i);return e.done&&e.questDay===day}).map(i=>({r,i})));
+ if(complete.length){
+  for(const {r,i} of complete)p.append(el('strong','✓ '+r.item.name+'｜'+outcome(r.item,person,i),'quest-result'));
+  return p;
+ }
+ if(selected&&!record(selected.item,person,active.round).done){
+  const line=el('div',undefined,'quest-active');
+  line.append(el('b','進行中｜'+selected.g.name+' · '+selected.item.name),lesson(selected,'開啟解析 ↗'),control('登錄第 '+(active.round+1)+' 刷',()=>gotoEntry(selected,active.round)));
+  p.append(line);
+ }
+ const fresh=rows.filter(r=>r.rounds.every(e=>!e.done));
+ const retry=priority.filter(r=>r.rounds.some(e=>!e.done));
+ const continuing=rows.filter(r=>r.rounds.some(e=>e.done)&&r.rounds.some(e=>!e.done));
+ const cards=el('div',undefined,'quest-grid');
+ for(const [type,pool] of [['探索新關',fresh],[retry.length?'再戰挑戰':'接續練習',retry.length?retry:continuing]]){
+  const card=el('article',undefined,'quest-card');card.append(el('strong',type));cards.append(card);
+  if(!pool.length){card.append(el('p',type==='探索新關'?'目前題庫沒有尚未開始的單元。':'目前沒有可接續的單元。'));continue}
+  const key=[day,person,view.group,type].join('|'),offset=rotation.get(key)||0;
+  const seed=Array.from(key).reduce((a,c)=>(31*a+c.charCodeAt(0))>>>0,0);
+  const row=pool[(seed+offset)%pool.length],i=row.rounds.findIndex(e=>!e.done);
+  card.append(el('small',row.g.name),el('h4',row.item.name));
+  card.append(el('p',row.last?'上次 '+row.last+' · '+(row.last==='A++'?'挑戰保持 A++':'這次挑戰 '+nextGoal(row.last)):'完成第 '+(i+1)+' 刷，點亮關卡進度。'));
+  card.append(control('開始第 '+(i+1)+' 刷',()=>startMission(row,i)));
+  if(pool.length>1)card.append(control('換一關',()=>{rotation.set(key,offset+1);drawSummary()}));
+ }
+ p.append(cards);return p;
+}
+function chapters(rows){
+ const p=panel('章節闖關地圖');
+ for(const g of groups.filter(g=>!view.group||g.id===view.group)){
+  const units=rows.filter(r=>r.g.id===g.id);if(!units.length)continue;
+  const detail=el('details'),grid=el('div',undefined,'map-grid');
+  detail.open=Boolean(view.group)||groups.filter(g=>g.items.length).length===1;
+  detail.append(el('summary',g.name+' · 首刷 '+units.filter(r=>r.rounds[0].done).length+'/'+units.length));
+  for(const r of units){
+   const node=el('div',undefined,'map-node'+(reviewKeys.has(reviewKey(g.id,r.item.id))?' map-review':''));
+   node.append(lesson(r,r.item.name));
+   const cells=el('div',undefined,'lights');r.rounds.forEach((e,i)=>cells.append(el('span',(e.done?'✓ ':'')+(i+1)+'刷',e.done?'lit':'')));
+   node.append(cells);if(!safeUrl(r.item.url))node.append(control('查看單元',()=>gotoEntry(r)));grid.append(node);
+  }
+  detail.append(grid);p.append(detail);
+ }
+ if(!rows.length)p.append(el('p','新增單元後即可開始闖關。'));return p;
+}
+function awards(){
+ const p=panel('我的成就'), person=view.person, goal=grades.indexOf(targets[person]);
+ const proofs=[[],[],[]],days=new Map();
+ for(const g of groups){
+  if(g.items.length&&g.items.every(i=>record(i,person,0).done))proofs[1].push(g.name+'｜全 '+g.items.length+' 關完成首刷');
+  for(const item of g.items){
+   for(const who of learners)for(let i=0;i<3;i++){
+    const e=record(item,who,i);if(e.done&&e.questDay){if(!days.has(e.questDay))days.set(e.questDay,new Set());days.get(e.questDay).add(who)}
+   }
+   const scores=[0,1,2].map(i=>{const e=record(item,person,i);return e.done?grades.indexOf(e.score):-1});
+   for(let i=1;i<3;i++){
+    const previous=scores[i-1],current=scores[i];if(previous<0||current<0)continue;
+    const evidence=g.name+'｜'+item.name+' · 第 '+i+'～'+(i+1)+' 刷 '+grades[previous]+' → '+grades[current];
+    if(current<previous)proofs[0].push(evidence);
+    if(previous<=goal&&current<=goal)proofs[2].push(evidence);
+   }
+  }
+ }
+ const labels=['初次突破','全冊探索','穩定精熟'],rules=['相鄰兩刷進步至少一級','同一題庫的每個單元都已完成首刷','相鄰兩刷都達到個人目標 '+targets[person]];
+ for(let i=0;i<3;i++){
+  const d=el('details');d.append(el('summary',(proofs[i].length?'🏅 ':'◇ ')+labels[i]),el('p',rules[i]));
+  for(const evidence of proofs[i])d.append(el('small',evidence));p.append(d);
+ }
+ const team=panel('三人合作徽章'),joined=days.get(today())||new Set();
+ team.append(el('p','每人選一關並完成當日任務，即可一起點亮徽章。'),el('strong',joined.size===3?'🏅 今日團隊徽章已解鎖':'今日合作 '+joined.size+' / 3'),el('p',learners.map(w=>(joined.has(w)?'✓ ':'○ ')+w).join('　')));
+ const wins=[...days.keys()].filter(d=>days.get(d).size===3).sort().reverse();
+ if(wins.length){const d=el('details');d.append(el('summary','已解鎖的合作日期'),el('p',wins.join('、')));team.append(d)}
+ const pair=el('div',undefined,'pair');pair.append(p,team);return pair;
+}
+
 const reviewKeys=new Set();
 function reviewKey(groupId,itemId){return JSON.stringify([groupId,itemId])}
 function drawSummary(){
@@ -167,7 +274,7 @@ function drawSummary(){
   fill.style.width=(scored.length?n*100/scored.length:0)+'%';track.append(fill);line.append(el('b',grade),track,el('span',n+' 單元'));dist.append(line);
  }
  const pair=el('div',undefined,'pair');pair.append(review,pending);
- shell.replaceChildren(filters,progress,pair,heat,dist);
+ shell.replaceChildren(filters,missions(rows,priority),progress,chapters(rows),awards(),pair,heat,dist);
 }
 
 function updateUnit(gid,iid,change){
@@ -183,10 +290,17 @@ function practiceCell(g,item,person,round){
  if(Number.isInteger(entry.score)){
   const legacy=new Option('原 '+entry.score+' 分','legacy');legacy.disabled=true;score.add(legacy);score.value='legacy';
  }else score.value=grades.includes(entry.score)?entry.score:'';
- function save(patch){check.disabled=true;score.disabled=true;return updateUnit(g.id,item.id,target=>{
+ function save(patch){
+ const active=activeMission(person),day=today();
+ const chosen=active?.gid===g.id&&active.iid===item.id&&active.round===round;
+ check.disabled=true;score.disabled=true;return updateUnit(g.id,item.id,target=>{
   target.practice??={};target.practice[person]??={};
-  target.practice[person][round]={...record(target,person,round),...patch};
- })}
+  const previous=record(target,person,round);
+  const next={...previous,...patch};
+  if(!next.done)delete next.questDay;
+  else if(chosen&&!previous.done)next.questDay=day;
+  target.practice[person][round]=next;
+ }).then(ok=>{if(ok&&patch.done){const current=group(g.id)?.items.find(x=>x.id===item.id);if(current)toast(outcome(current,person,round))}return ok})}
  check.onchange=()=>{if(!check.checked&&score.value!==''&&!confirm('取消這次刷題並清除 '+person+' 的成績？')){check.checked=true;return}
   save(check.checked?{done:true}:{done:false,score:null})};
  score.onchange=()=>save(score.value===''?{score:null}:{done:true,score:score.value});
