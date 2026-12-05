@@ -166,21 +166,6 @@ function missions(rows,priority){
  }
  p.append(cards);return p;
 }
-function teamBadge(){
- const days=new Map();
- for(const g of groups)for(const item of g.items)for(const person of learners)for(let i=0;i<3;i++){
-  const entry=record(item,person,i);
-  if(!entry.done||!entry.questDay)continue;
-  if(!days.has(entry.questDay))days.set(entry.questDay,new Set());
-  days.get(entry.questDay).add(person);
- }
- const team=panel('三人合作徽章'),joined=days.get(today())||new Set();
- team.append(el('p','每人選一關並完成當日任務，即可一起點亮徽章。'),el('strong',joined.size===3?'🏅 今日團隊徽章已解鎖':'今日合作 '+joined.size+' / 3'),el('p',learners.map(w=>(joined.has(w)?'✓ ':'○ ')+w).join('　')));
- const wins=[...days.keys()].filter(d=>days.get(d).size===3).sort().reverse();
- if(wins.length){const d=el('details');d.append(el('summary','已解鎖的合作日期'),el('p',wins.join('、')));team.append(d)}
- return team;
-}
-
 const reviewKeys=new Set();
 function reviewKey(groupId,itemId){return JSON.stringify([groupId,itemId])}
 function drawSummary(){
@@ -227,7 +212,7 @@ function drawSummary(){
  const scroller=el('div',undefined,'matrix');scroller.append(table);heat.append(scroller);
  if(!tbody.rows.length)heat.append(el('p','此範圍尚無單元。'));
  const pair=el('div',undefined,'pair');pair.append(review,pending);
- shell.replaceChildren(filters,missions(rows,priority),teamBadge(),pair,heat);
+ shell.replaceChildren(filters,missions(rows,priority),pair,heat);
 }
 
 function updateUnit(gid,iid,change){
