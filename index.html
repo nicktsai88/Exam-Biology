@@ -79,7 +79,7 @@ function drawHistory(){
  $('#summary').replaceChildren(...cards);
 }
 
-const view={person:'Nick',group:'',round:null};
+const view={person:'Nick',group:''};
 const targets={};
 for(const person of learners){
  try{targets[person]=localStorage.getItem('biology-goal-'+person)}catch{}
@@ -166,51 +166,19 @@ function missions(rows,priority){
  }
  p.append(cards);return p;
 }
-function chapters(rows){
- const p=panel('章節闖關地圖');
- for(const g of groups.filter(g=>!view.group||g.id===view.group)){
-  const units=rows.filter(r=>r.g.id===g.id);if(!units.length)continue;
-  const detail=el('details'),grid=el('div',undefined,'map-grid');
-  detail.open=Boolean(view.group)||groups.filter(g=>g.items.length).length===1;
-  detail.append(el('summary',g.name+' · 首刷 '+units.filter(r=>r.rounds[0].done).length+'/'+units.length));
-  for(const r of units){
-   const node=el('div',undefined,'map-node'+(reviewKeys.has(reviewKey(g.id,r.item.id))?' map-review':''));
-   node.append(lesson(r,r.item.name));
-   const cells=el('div',undefined,'lights');r.rounds.forEach((e,i)=>cells.append(el('span',(e.done?'✓ ':'')+(i+1)+'刷',e.done?'lit':'')));
-   node.append(cells);if(!safeUrl(r.item.url))node.append(control('查看單元',()=>gotoEntry(r)));grid.append(node);
-  }
-  detail.append(grid);p.append(detail);
- }
- if(!rows.length)p.append(el('p','新增單元後即可開始闖關。'));return p;
-}
-function awards(){
- const p=panel('我的成就'), person=view.person, goal=grades.indexOf(targets[person]);
- const proofs=[[],[],[]],days=new Map();
- for(const g of groups){
-  if(g.items.length&&g.items.every(i=>record(i,person,0).done))proofs[1].push(g.name+'｜全 '+g.items.length+' 關完成首刷');
-  for(const item of g.items){
-   for(const who of learners)for(let i=0;i<3;i++){
-    const e=record(item,who,i);if(e.done&&e.questDay){if(!days.has(e.questDay))days.set(e.questDay,new Set());days.get(e.questDay).add(who)}
-   }
-   const scores=[0,1,2].map(i=>{const e=record(item,person,i);return e.done?grades.indexOf(e.score):-1});
-   for(let i=1;i<3;i++){
-    const previous=scores[i-1],current=scores[i];if(previous<0||current<0)continue;
-    const evidence=g.name+'｜'+item.name+' · 第 '+i+'～'+(i+1)+' 刷 '+grades[previous]+' → '+grades[current];
-    if(current<previous)proofs[0].push(evidence);
-    if(previous<=goal&&current<=goal)proofs[2].push(evidence);
-   }
-  }
- }
- const labels=['初次突破','全冊探索','穩定精熟'],rules=['相鄰兩刷進步至少一級','同一題庫的每個單元都已完成首刷','相鄰兩刷都達到個人目標 '+targets[person]];
- for(let i=0;i<3;i++){
-  const d=el('details');d.append(el('summary',(proofs[i].length?'🏅 ':'◇ ')+labels[i]),el('p',rules[i]));
-  for(const evidence of proofs[i])d.append(el('small',evidence));p.append(d);
+function teamBadge(){
+ const days=new Map();
+ for(const g of groups)for(const item of g.items)for(const person of learners)for(let i=0;i<3;i++){
+  const entry=record(item,person,i);
+  if(!entry.done||!entry.questDay)continue;
+  if(!days.has(entry.questDay))days.set(entry.questDay,new Set());
+  days.get(entry.questDay).add(person);
  }
  const team=panel('三人合作徽章'),joined=days.get(today())||new Set();
  team.append(el('p','每人選一關並完成當日任務，即可一起點亮徽章。'),el('strong',joined.size===3?'🏅 今日團隊徽章已解鎖':'今日合作 '+joined.size+' / 3'),el('p',learners.map(w=>(joined.has(w)?'✓ ':'○ ')+w).join('　')));
  const wins=[...days.keys()].filter(d=>days.get(d).size===3).sort().reverse();
  if(wins.length){const d=el('details');d.append(el('summary','已解鎖的合作日期'),el('p',wins.join('、')));team.append(d)}
- const pair=el('div',undefined,'pair');pair.append(p,team);return pair;
+ return team;
 }
 
 const reviewKeys=new Set();
@@ -230,14 +198,6 @@ function drawSummary(){
  for(const name of learners){const b=control(name,()=>{view.person=name;drawSummary()});b.setAttribute('aria-pressed',String(view.person===name));people.append(b)}
  filters.append(people,picker('題庫',[['','全部題庫'],...groups.map(g=>[g.id,g.name])],view.group,value=>{view.group=value;drawSummary()}),
  picker('目標級距',grades.map(x=>[x,x]),targets[view.person],value=>{targets[view.person]=value;try{localStorage.setItem('biology-goal-'+view.person,value)}catch{}drawSummary()}));
- const progress=panel('三刷進度'),bars=el('div',undefined,'round-grid');
- for(let i=0;i<3;i++){
-  const n=rows.filter(r=>r.rounds[i].done).length,percent=rows.length?Math.round(n*100/rows.length):0;
-  const b=control('',()=>{view.round=view.round===i?null:i;drawSummary();$('#heat').scrollIntoView({block:'start'})});
-  b.setAttribute('aria-pressed',String(view.round===i));b.append(el('b','第 '+(i+1)+' 刷'),el('span',n+' / '+rows.length+' 單元 · '+percent+'%'));
-  const bar=el('progress');bar.max=100;bar.value=percent;b.append(bar,el('small','查看未刷 '+(rows.length-n)+' 回'));bars.append(b);
- }
- progress.append(bars);
  const review=panel('優先複習'),pending=panel('待補級距');
  const rank=grades.indexOf(targets[view.person]);
  const priority=rows.filter(r=>r.trend<0||(r.last&&grades.indexOf(r.last)>rank)).sort((a,b)=>Number(b.trend<0)-Number(a.trend<0)||grades.indexOf(b.last)-grades.indexOf(a.last));
@@ -255,10 +215,9 @@ function drawSummary(){
  for(const r of rows)r.rounds.forEach((e,i)=>{if(e.done&&!grades.includes(e.score)){missing++;pending.append(control(r.g.name+'｜'+r.item.name+' · 第 '+(i+1)+' 刷　補登',()=>gotoEntry(r,i)))}});
  if(!missing)pending.append(el('p','目前沒有待補登的級距。'));
  const heat=panel('單元三刷熱力圖');heat.id='heat';
- if(view.round!==null)heat.append(control('第 '+(view.round+1)+' 刷未完成 × 清除篩選',()=>{view.round=null;drawSummary()}));
  const table=el('table'),head=table.createTHead().insertRow();for(const s of ['單元','第 1 刷','第 2 刷','第 3 刷','趨勢'])head.append(el('th',s));
  const tbody=table.createTBody();
- for(const r of rows.filter(r=>view.round===null||!r.rounds[view.round].done)){
+ for(const r of rows){
   const tr=tbody.insertRow(),unit=tr.insertCell();unit.append(el('small',r.g.name),lesson(r,r.item.name));
   unit.classList.toggle('review-flag',reviewKeys.has(reviewKey(r.g.id,r.item.id)));
   for(const e of r.rounds){const td=tr.insertCell(),grade=e.done&&grades.includes(e.score)?e.score:'';
@@ -266,15 +225,9 @@ function drawSummary(){
   tr.insertCell().textContent=r.prev===undefined?'—':r.trend>0?'↑ 進步':r.trend<0?'↓ 下降':'→ 持平';
  }
  const scroller=el('div',undefined,'matrix');scroller.append(table);heat.append(scroller);
- if(!tbody.rows.length)heat.append(el('p',rows.length?'這一刷的所有單元皆已完成。':'此範圍尚無單元。'));
- const dist=panel('最新成績分布'),scored=rows.filter(r=>r.last);
- dist.append(el('p','每單元採最近一次已登錄的級距。已登錄 '+scored.length+' / '+rows.length+' 個單元。'));
- for(const grade of grades){
-  const n=scored.filter(r=>r.last===grade).length,line=el('div',undefined,'distrow'),track=el('div',undefined,'track'),fill=el('i',undefined,'fill'+grade[0]);
-  fill.style.width=(scored.length?n*100/scored.length:0)+'%';track.append(fill);line.append(el('b',grade),track,el('span',n+' 單元'));dist.append(line);
- }
+ if(!tbody.rows.length)heat.append(el('p','此範圍尚無單元。'));
  const pair=el('div',undefined,'pair');pair.append(review,pending);
- shell.replaceChildren(filters,missions(rows,priority),progress,chapters(rows),awards(),pair,heat,dist);
+ shell.replaceChildren(filters,missions(rows,priority),teamBadge(),pair,heat);
 }
 
 function updateUnit(gid,iid,change){
